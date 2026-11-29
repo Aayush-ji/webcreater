@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The SAKHI Ritual | SAKHI Beauty Studio</title>
+  <meta name="description" content="Experience the SAKHI Ritual - a cinematic 3-step beauty journey: consult, craft, and reveal.">
+  <link rel="canonical" href="https://aayush-ji.github.io/webcreater/experience.html">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@200;300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .exp-hero{min-height:52vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:140px 24px 60px; position:relative; overflow:hidden;}
+    .exp-hero .page-hero-content{max-width:900px;}
+    .story-section{margin-top:0;}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><span></span></div>
+  <div class="ambient"><div class="ambient-orb"></div><div class="ambient-orb"></div><div class="ambient-orb"></div></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav id="nav">
+    <a class="nav-logo" href="index.html">SAKHI</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+      <li><a href="index.html#about" onclick="closeMenu()">About</a></li>
+      <li><a href="index.html#services" onclick="closeMenu()">Services</a></li>
+      <li><a href="experience.html" class="active" onclick="closeMenu()">Experience</a></li>
+      <li><a href="index.html#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+    <a class="nav-cta magnetic" href="index.html#booking" onclick="closeMenu()">Book Now</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <section class="page-hero exp-hero">
+    <canvas id="hero3d" class="hero3d-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orbs"><div class="hero-orb"></div><div class="hero-orb"></div><div class="hero-orb"></div></div>
+    <div class="page-hero-content r">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Experience</div>
+      <div class="sec-tag">Scrollytelling</div>
+      <h1>The SAKHI <span class="grad">Ritual</span></h1>
+      <p>Scroll through a cinematic, three-step beauty journey &mdash; from personal consultation to flawless craft to your final confident reveal.</p>
+    </div>
+  </section>
+
+<section class="story-section" id="experience">
+    <div class="story-pin">
+      <div class="story-media">
+        <div class="story-media-layer is-active" data-step="0"><img src="photos/bridal/IMG-20260908-WA0005.jpg" alt="Consultation"></div>
+        <div class="story-media-layer" data-step="1"><img src="photos/makeup/IMG-20260908-WA0034.jpg" alt="Artistry"></div>
+        <div class="story-media-layer" data-step="2"><img src="photos/hair/IMG-20260908-WA0010.jpg" alt="Reveal"></div>
+        <div class="story-media-shade"></div>
+        <div class="story-media-noise"></div>
+        <div class="story-big-num" id="storyBigNum">01</div>
+      </div>
+      <div class="story-frame">
+        <div class="story-top">
+          <div>
+            <div class="story-kicker">Scrollytelling Experience</div>
+            <h2 class="story-title">The <span class="grad">SAKHI</span> Ritual</h2>
+          </div>
+          <div class="story-counter"><span id="storyCurrent">01</span><span class="sep">/</span><span>03</span></div>
+        </div>
+        <div class="story-panels">
+          <article class="story-panel is-active" data-step="0">
+            <div class="panel-num">01 / CONSULT</div>
+            <h3>Beauty designed<br>around <span class="grad">you</span>.</h3>
+            <p>We begin with your vision &mdash; occasion, outfit, skin, and personality &mdash; so every detail feels intentional, elegant, and unmistakably yours.</p>
+            <div class="story-metric"><strong>1:1</strong> Personal consultation</div>
+          </article>
+          <article class="story-panel" data-step="1">
+            <div class="panel-num">02 / CRAFT</div>
+            <h3>Luxury techniques,<br><span class="grad">flawless</span> detail.</h3>
+            <p>Premium products, precise artistry, and calm expertise come together to create a look that&rsquo;s refined, radiant, and made to last.</p>
+            <div class="story-metric"><strong>Premium</strong> Products &amp; artistry</div>
+          </article>
+          <article class="story-panel" data-step="2">
+            <div class="panel-num">03 / REVEAL</div>
+            <h3>Step out with<br><span class="grad">confidence</span>.</h3>
+            <p>The final reveal is more than a look &mdash; it&rsquo;s a feeling. Camera-ready, composed, and confidently you, long after you leave SAKHI.</p>
+            <div class="story-metric"><strong>100%</strong> Confidence glow</div>
+          </article>
+        </div>
+        <div class="story-bottom">
+          <div class="story-dots" aria-hidden="true"><button class="story-dot active" data-step="0"></button><button class="story-dot" data-step="1"></button><button class="story-dot" data-step="2"></button></div>
+          <div class="story-scroll-hint"><span>Scroll to explore</span><i class="fas fa-arrow-down"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="cta-band-inner r">
+      <div>
+        <h2>Ready for your <span class="grad">SAKHI</span> experience?</h2>
+        <p>Book your appointment and let our experts craft a look that's beautifully, confidently you.</p>
+      </div>
+      <a class="btn-glow primary magnetic" href="index.html#booking"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">SAKHI BEAUTY STUDIO</a>
+        <p>Where beauty meets artistry. Crafting luxury experiences that celebrate the radiance within every woman.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="experience.html">Experience</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="services/bridal.html">Bridal</a>
+        <a href="services/makeup.html">Makeup</a>
+        <a href="services/hair.html">Hair</a>
+        <a href="services/skin.html">Skin &amp; Spa</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:+917000898427">+91 70008 98427</a>
+        <a href="mailto:manoramasharma1105@gmail.com">manoramasharma1105@gmail.com</a>
+        <a href="index.html#booking">Book Appointment</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 SAKHI Beauty Studio. All rights reserved.</div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/917000898427" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="assets/main.js"></script>
+  <script src="assets/immersive.js"></script>
+</body>
+</html>
