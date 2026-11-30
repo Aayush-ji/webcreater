@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakhi-beauty-studio.sakhi-beauty-studio-u.workers.dev/sitemap.xml
