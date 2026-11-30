@@ -94,35 +94,49 @@
 
     // === FORM SUBMIT (WhatsApp) ===
     const WHATSAPP_NUMBER = '917000898427';
+    function closeModal(){
+      const m = document.getElementById('modal');
+      if(m) m.classList.remove('open');
+    }
     function handleBooking(e){
       e.preventDefault();
-      if(!chosenTime){ alert('Please select a time slot.'); return false; }
-      const name = document.getElementById('bName').value;
-      const phone = document.getElementById('bPhone').value;
-      const email = document.getElementById('bEmail').value;
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const email = document.getElementById('bEmail').value.trim();
       const svc = document.getElementById('bService').value;
       const date = document.getElementById('bDate').value;
-      const notes = document.getElementById('bNotes').value;
+      const notes = document.getElementById('bNotes').value.trim();
+
+      if(!name || !phone || !svc || !date){ alert('Please fill in your name, phone, service and date.'); return false; }
+      if(phone.replace(/\D/g,'').length < 10){ alert('Please enter a valid phone number.'); return false; }
+      if(!chosenTime){ alert('Please select a time slot.'); return false; }
+
       const prettyDate = new Date(date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+      const lines = [
+        '*New Booking - SAKHI Beauty Studio*',
+        '',
+        '👤 *Name:* ' + name,
+        '📞 *Phone:* ' + phone,
+        '📧 *Email:* ' + (email || 'Not provided'),
+        '💄 *Service:* ' + svc,
+        '📅 *Date:* ' + prettyDate,
+        '⏰ *Time:* ' + chosenTime
+      ];
+      if(notes) lines.push('📝 *Notes:* ' + notes);
 
-      const msg = `*New Booking - SAKHI Beauty Studio*%0A%0A` +
-        `👤 *Name:* ${encodeURIComponent(name)}%0A` +
-        `📞 *Phone:* ${encodeURIComponent(phone)}%0A` +
-        `📧 *Email:* ${encodeURIComponent(email)}%0A` +
-        `💄 *Service:* ${encodeURIComponent(svc)}%0A` +
-        `📅 *Date:* ${encodeURIComponent(prettyDate)}%0A` +
-        `⏰ *Time:* ${encodeURIComponent(chosenTime)}%0A` +
-        (notes ? `📝 *Notes:* ${encodeURIComponent(notes)}%0A` : '') +
-        `%0AName: ${name}`;
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      const modalMsg = document.getElementById('modalMsg');
+      if(modalMsg) modalMsg.textContent =
+        `Thank you, ${name}! Your ${svc} booking for ${prettyDate} at ${chosenTime} is ready. WhatsApp is opening now — just press send to confirm.`;
 
-      document.getElementById('modalMsg').textContent =
-        `Thank you, ${name}! Your ${svc} booking for ${prettyDate} at ${chosenTime} is being sent to our team on WhatsApp. We'll confirm shortly!`;
+      const modal = document.getElementById('modal');
+      if(modal) modal.classList.add('open');
 
-      setTimeout(() => { window.open(waUrl, '_blank'); }, 800);
+      // Open synchronously inside the click gesture so popup blockers allow it.
+      const waWindow = window.open(waUrl, '_blank', 'noopener');
+      if(!waWindow) window.location.href = waUrl;
 
-      document.getElementById('modal').classList.add('open');
       document.getElementById('bookingForm').reset();
       document.querySelectorAll('.time-pill').forEach(p => p.classList.remove('active'));
       chosenTime='';

@@ -923,6 +923,15 @@
 
   </footer>
 
+  <div class="modal-bg" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-check"><i class="fas fa-check"></i></div>
+      <h3>Booking Ready!</h3>
+      <p id="modalMsg"></p>
+      <button class="modal-ok" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
   <a class="wa-float" href="https://wa.me/917000898427" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
   <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
