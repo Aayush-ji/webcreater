@@ -640,159 +640,65 @@
 
 
 <section id="booking">
-
     <div class="sec-header center">
-
       <div class="sec-tag r">Reserve Your Spot</div>
-
       <h2 class="sec-title r delay1">Book Your <span class="grad">Appointment</span></h2>
-
     </div>
-
     <div class="booking-wrap r delay2">
-
       <div class="booking-left">
-
         <h3>Let's Create Something Beautiful</h3>
-
         <p>Fill in your details and choose a time that works for you. Our team will confirm your booking within 2 hours.</p>
-
         <div class="b-contact-item"><i class="fas fa-phone-alt"></i> +91 70008 98427</div>
-
         <div class="b-contact-item"><i class="fas fa-map-marker-alt"></i> HNO 26 BHEL Nagar, By-Pass Road, Bhopal</div>
-
-        <div class="b-contact-item"><i class="fas fa-clock"></i> Mon–Sat: 9AM–8PM, Sun: 10AM–5PM</div>
-
+        <div class="b-contact-item"><i class="fas fa-clock"></i> Mon-Sat: 9AM-8PM, Sun: 10AM-5PM</div>
       </div>
-
       <div class="booking-right">
-
         <h3>Schedule Your Visit</h3>
-
-        <form id="bookingForm" onsubmit="return handleBooking(event)">
-
+        <form id="bookingForm" onsubmit="return handleBooking(event)" novalidate>
           <div class="form-row">
-
-            <div class="form-group">
-
-              <label>Full Name</label>
-
-              <input type="text" id="bName" placeholder="Your name" required>
-
-            </div>
-
-            <div class="form-group">
-
-              <label>Phone</label>
-
-              <input type="tel" id="bPhone" placeholder="+91 XXXXX XXXXX" required>
-
-            </div>
-
+            <div class="form-group"><label for="bName">Full Name</label><input type="text" id="bName" placeholder="Your name" required></div>
+            <div class="form-group"><label for="bPhone">Phone</label><input type="tel" id="bPhone" placeholder="+91 XXXXX XXXXX" required></div>
           </div>
-
           <div class="form-row">
-
-            <div class="form-group">
-
-              <label>Email</label>
-
-              <input type="email" id="bEmail" placeholder="you@email.com" required>
-
-            </div>
-
-            <div class="form-group">
-
-              <label>Service</label>
-
+            <div class="form-group"><label for="bEmail">Email</label><input type="email" id="bEmail" placeholder="you@email.com" required></div>
+            <div class="form-group"><label for="bService">Service</label>
               <select id="bService" required>
-
                 <option value="">Choose service...</option>
-
-                <option>Bridal Makeup</option>
-
-                <option>Skin, Facial &amp; Spa</option>
-
-                <option>Hair Styling &amp; Care</option>
-
-                <option>Nails &amp; Beauty</option>
-
-                <option>Waxing & Threading</option>
-
-                <option>Makeup Artistry</option>
-
-                <option>Bridal &amp; Pre-Bridal</option>
-
-                <option>Mehendi Art</option>
-
-                <option>Skin, Facial &amp; Spa</option>
-
+                <option value="Bridal & Pre-Bridal">Bridal &amp; Pre-Bridal</option>
+                <option value="Bridal Makeup">Bridal Makeup</option>
+                <option value="Makeup Artistry">Makeup Artistry</option>
+                <option value="Hair Styling & Care">Hair Styling &amp; Care</option>
+                <option value="Skin, Facial & Spa">Skin, Facial &amp; Spa</option>
+                <option value="Nails & Beauty">Nails &amp; Beauty</option>
+                <option value="Mehendi Art">Mehendi Art</option>
+                <option value="Waxing & Threading">Waxing &amp; Threading</option>
               </select>
-
             </div>
-
           </div>
-
           <div class="form-row">
-
-            <div class="form-group">
-
-              <label>Date</label>
-
-              <input type="date" id="bDate" required>
-
+            <div class="form-group"><label for="bDate">Date</label><input type="date" id="bDate" required></div>
+          </div>
+          <div class="form-group"><span class="form-label-block">Time Slots</span>
+            <div class="time-grid" id="timeGrid" role="group" aria-label="Available time slots">
+              <button type="button" class="time-pill" data-time="9:00 AM" aria-pressed="false" onclick="pickTime(this)">9:00 AM</button>
+              <button type="button" class="time-pill" data-time="10:00 AM" aria-pressed="false" onclick="pickTime(this)">10:00 AM</button>
+              <button type="button" class="time-pill" data-time="11:00 AM" aria-pressed="false" onclick="pickTime(this)">11:00 AM</button>
+              <button type="button" class="time-pill" data-time="12:00 PM" aria-pressed="false" onclick="pickTime(this)">12:00 PM</button>
+              <button type="button" class="time-pill" data-time="1:00 PM" aria-pressed="false" onclick="pickTime(this)">1:00 PM</button>
+              <button type="button" class="time-pill disabled" data-time="2:00 PM" disabled aria-disabled="true">2:00 PM</button>
+              <button type="button" class="time-pill" data-time="3:00 PM" aria-pressed="false" onclick="pickTime(this)">3:00 PM</button>
+              <button type="button" class="time-pill" data-time="4:00 PM" aria-pressed="false" onclick="pickTime(this)">4:00 PM</button>
+              <button type="button" class="time-pill disabled" data-time="5:00 PM" disabled aria-disabled="true">5:00 PM</button>
+              <button type="button" class="time-pill" data-time="6:00 PM" aria-pressed="false" onclick="pickTime(this)">6:00 PM</button>
+              <button type="button" class="time-pill" data-time="7:00 PM" aria-pressed="false" onclick="pickTime(this)">7:00 PM</button>
             </div>
-
+            <p class="booking-error" id="bookingError" role="alert" aria-live="polite"></p>
           </div>
-
-          <div class="form-group">
-
-            <label>Time Slots</label>
-
-            <div class="time-grid" id="timeGrid">
-
-              <div class="time-pill" onclick="pickTime(this)">9:00 AM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">10:00 AM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">11:00 AM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">12:00 PM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">1:00 PM</div>
-
-              <div class="time-pill disabled">2:00 PM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">3:00 PM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">4:00 PM</div>
-
-              <div class="time-pill disabled">5:00 PM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">6:00 PM</div>
-
-              <div class="time-pill" onclick="pickTime(this)">7:00 PM</div>
-
-            </div>
-
-          </div>
-
-          <div class="form-group">
-
-            <label>Notes</label>
-
-            <textarea id="bNotes" placeholder="Any special requests..." rows="2"></textarea>
-
-          </div>
-
+          <div class="form-group"><label for="bNotes">Notes</label><textarea id="bNotes" placeholder="Any special requests..." rows="2"></textarea></div>
           <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i>&nbsp; Confirm Booking</button>
-
         </form>
-
       </div>
-
     </div>
-
   </section>
 
 
@@ -934,7 +840,7 @@
 
   <a class="wa-float" href="https://wa.me/917000898427" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-  <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <button class="btt" id="btt" type="button" aria-label="Scroll back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
 
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

@@ -514,7 +514,6 @@
       width:100px; height:100px;
       margin:0 auto 28px;
       border-radius:50%;
-      background:var(--dark-light);
       border:1px solid var(--glass-border);
       display:flex; align-items:center; justify-content:center;
       font-family:'Playfair Display',serif;
@@ -1132,7 +1131,7 @@ body.lenis, html.lenis{height:auto;} .lenis.lenis-smooth{scroll-behavior:auto!im
 
 /* Scrollytelling story section - extreme pinned frames */
 .story-section{position:relative; min-height:100vh; padding:0 !important; overflow:visible !important; background:#0c0c14; isolation:isolate; perspective:none !important; transform:none !important; transform-style:flat !important; z-index:1;}
-.story-pin{position:sticky; top:0; height:100vh; display:grid; place-items:center; padding:90px 50px 40px; overflow:hidden; z-index:2; transform:none !important; perspective:none !important;}
+.story-pin{position:sticky; top:0; height:100vh; display:grid; place-items:center; padding:90px 50px 40px; overflow:hidden; z-index:2; }
 .story-pin::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,rgba(192,108,132,.18),transparent 25%),radial-gradient(circle at 80% 70%,rgba(212,168,67,.14),transparent 25%);filter:blur(40px);pointer-events:none;}
 .story-media{position:absolute; inset:0; z-index:0;}
 .story-media-layer{position:absolute; inset:0; opacity:0; visibility:hidden; transform:scale(1.12); filter:blur(6px) saturate(.9); transition:none; will-change:transform,opacity,filter;}
@@ -1213,3 +1212,29 @@ body.no-custom-cursor, body.no-custom-cursor * { cursor:auto !important; }
 .teaser-badge{position:absolute; left:24px; bottom:24px; padding:14px 18px; border-radius:14px; background:rgba(12,12,20,.45); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.12); color:var(--text-mid); font-size:.78rem; letter-spacing:1px;}
 .teaser-badge span{font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); margin-right:8px;}
 @media (max-width:1024px){.experience-teaser{padding:80px 24px;} .experience-teaser-inner{grid-template-columns:1fr; gap:36px;} .teaser-frame{transform:none;} .teaser-frame img{height:52vh; min-height:340px;}}
+
+/* === BOOKING FORM ACCESSIBILITY & INLINE VALIDATION === */
+.form-label-block {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+button.time-pill {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.2;
+}
+
+.booking-error {
+  display: none;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--blush);
+}
+
+.booking-error.show {
+  display: block;
+}

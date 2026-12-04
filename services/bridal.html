@@ -74,7 +74,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Bridal & Pre-Bridal",
+          "name": "Bridal &amp; Pre-Bridal",
           "url": "https://sakhi-beauty-studio.sakhi-beauty-studio-u.workers.dev/services/bridal.html"
         }
       },
@@ -90,7 +90,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Hair Styling & Care",
+          "name": "Hair Styling &amp; Care",
           "url": "https://sakhi-beauty-studio.sakhi-beauty-studio-u.workers.dev/services/hair.html"
         }
       },
@@ -98,7 +98,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Skin, Facial & Spa",
+          "name": "Skin, Facial &amp; Spa",
           "url": "https://sakhi-beauty-studio.sakhi-beauty-studio-u.workers.dev/services/skin.html"
         }
       },
@@ -106,7 +106,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Nails & Beauty",
+          "name": "Nails &amp; Beauty",
           "url": "https://sakhi-beauty-studio.sakhi-beauty-studio-u.workers.dev/services/nails.html"
         }
       },
@@ -181,6 +181,7 @@
   </nav>
 
   <section class="page-hero">
+    <canvas id="hero3d" class="hero3d-canvas" aria-hidden="true"></canvas>
     <div class="hero-grid-bg"></div>
     
     <div class="scene-3d" aria-hidden="true">
@@ -195,7 +196,7 @@
     <div class="page-hero-content r">
       <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#services">Services</a><span>/</span>Bridal</div>
       <div class="sec-tag">Bridal</div>
-      <h1>Bridal <span class="grad">& Pre-Bridal</span></h1>
+      <h1>Bridal <span class="grad">&amp; Pre-Bridal</span></h1>
       <p>A complete bridal beauty journey — from pre-bridal prep to the final wedding-day look — crafted for your once-in-a-lifetime moments.</p>
       <div class="hero-badges"><span class="hero-badge"><i class="fas fa-check"></i> Bridal Makeup</span><span class="hero-badge"><i class="fas fa-check"></i> Pre-Bridal Packages</span><span class="hero-badge"><i class="fas fa-check"></i> On-Location</span></div>
     </div>
@@ -204,7 +205,7 @@
   <section>
     <div class="detail-grid">
       <div class="detail-visual r">
-        <div class="detail-img"><img src="../photos/bridal/IMG-20260908-WA0005.jpg" alt="Bridal & Pre-Bridal at SAKHI Beauty Studio"></div>
+        <div class="detail-img"><img src="../photos/bridal/IMG-20260908-WA0005.jpg" alt="Bridal &amp; Pre-Bridal at SAKHI Beauty Studio"></div>
         <div class="detail-card"><div class="num">Premium</div><div class="lbl">EXPERT CARE</div></div>
       </div>
       <div class="detail-content r delay1">
@@ -252,9 +253,9 @@
       <h2 class="sec-title r delay1">A Glimpse of Our <span class="grad">Work</span></h2>
     </div>
     <div class="mini-gallery">
-        <div class="g-item r"><img src="../photos/bridal/IMG-20260908-WA0005.jpg" alt="Bridal & Pre-Bridal at SAKHI Beauty Studio"></div>
-        <div class="g-item r"><img src="../photos/bridal/IMG-20260908-WA0012.jpg" alt="Bridal & Pre-Bridal at SAKHI Beauty Studio"></div>
-        <div class="g-item r"><img src="../photos/makeup/IMG-20260908-WA0034.jpg" alt="Bridal & Pre-Bridal at SAKHI Beauty Studio"></div>
+        <div class="g-item r"><img src="../photos/bridal/IMG-20260908-WA0005.jpg" alt="Bridal &amp; Pre-Bridal at SAKHI Beauty Studio"></div>
+        <div class="g-item r"><img src="../photos/bridal/IMG-20260908-WA0012.jpg" alt="Bridal &amp; Pre-Bridal at SAKHI Beauty Studio"></div>
+        <div class="g-item r"><img src="../photos/makeup/IMG-20260908-WA0034.jpg" alt="Bridal &amp; Pre-Bridal at SAKHI Beauty Studio"></div>
     </div>
   </section>
 
@@ -272,22 +273,22 @@
         <a class="snav-card" href="hair.html">
           <span class="icon">✨</span>
           <h4>Hair</h4>
-          <p>Hair Styling & Care</p>
+          <p>Hair Styling &amp; Care</p>
         </a>
         <a class="snav-card" href="skin.html">
           <span class="icon">🌿</span>
-          <h4>Skin & Spa</h4>
-          <p>Skin, Facial & Spa</p>
+          <h4>Skin &amp; Spa</h4>
+          <p>Skin, Facial &amp; Spa</p>
         </a>
         <a class="snav-card active" href="bridal.html">
           <span class="icon">👑</span>
           <h4>Bridal</h4>
-          <p>Bridal & Pre-Bridal</p>
+          <p>Bridal &amp; Pre-Bridal</p>
         </a>
         <a class="snav-card" href="nails.html">
           <span class="icon">💅</span>
           <h4>Nails</h4>
-          <p>Nails & Beauty</p>
+          <p>Nails &amp; Beauty</p>
         </a>
         <a class="snav-card" href="mehendi.html">
           <span class="icon">🌸</span>
@@ -337,8 +338,7 @@
     <div class="footer-bottom">&copy; 2026 SAKHI Beauty Studio. All rights reserved. <a href="../sitemap.xml" style="color:var(--gold);text-decoration:none;margin-left:8px;">Sitemap</a></div>
   </footer>
   <a class="wa-float" href="https://wa.me/917000898427" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
-  
+  <button class="btt" id="btt" type="button" aria-label="Scroll back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
